@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOSSO JANTAR</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Lora', serif;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;700&family=Playfair+Display:wght@700&display=swap');
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 flex items-center justify-center min-h-screen p-4 text-zinc-800">
+    <main class="max-w-lg w-full bg-zinc-100 rounded-2xl shadow-xl overflow-hidden border-4 border-amber-600">
+        <img src="WhatsApp Image 2025-09-19 at 18.14.43.jpeg" alt="Um casal elegantemente vestido em um salão de baile" class="w-full h-auto object-cover">
+        <div class="p-8 md:p-10">
+            <header class="text-center mb-8">
+                <h1 class="font-playfair text-4xl md:text-5xl text-amber-600">NOSSO JANTAR</h1>
+                <p class="text-zinc-600 mt-2">Um convite para uma noite de celebração</p>
+            </header>
+
+            <section id="intro" class="text-center text-zinc-600 mb-8">
+                <p>
+                    A vossa graciosa presença é solicitada para um requintado jantar em nossa residência. Que a noite seja preenchida com conversas agradáveis, boas risadas e momentos inesquecíveis.
+                </p>
+            </section>
+
+            <section id="details" class="space-y-6">
+                <h2 class="text-xl font-bold text-center text-amber-600 border-b-2 border-amber-600 pb-2 mb-6">Detalhes da Ocasião</h2>
+                <div class="flex items-start icon-text-spacing">
+                    <span class="text-2xl mt-1 text-amber-600">🕰️</span>
+                    <div>
+                        <h3 class="font-semibold text-zinc-800">Data</h3>
+                        <p class="text-zinc-600">Sábado, 04 de Outubro</p>
+                    </div>
+                </div>
+                <div class="flex items-start icon-text-spacing">
+                    <span class="text-2xl mt-1 text-amber-600">✨</span>
+                    <div>
+                        <h3 class="font-semibold text-zinc-800">Horário</h3>
+                        <p class="text-zinc-600">A partir das 16:00h</p>
+                    </div>
+                </div>
+                <div class="flex items-start icon-text-spacing">
+                    <span class="text-2xl mt-1 text-amber-600">🏰</span>
+                    <div>
+                        <h3 class="font-semibold text-zinc-800">Local</h3>
+                        <p class="text-zinc-600">Rua Turiassu, 1187, ap 31</p>
+                        <a href="https://maps.google.com/?q=Rua+Turiassu,+1187,+ap+31" target="_blank" class="text-amber-600 hover:text-amber-700 transition-colors text-sm font-medium">
+                            Ver o Salão no mapa →
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="rsvp-section" class="mt-10 text-center">
+                <div id="rsvp-initial-state">
+                    <h2 class="font-semibold text-zinc-800 mb-2">Poderá comparecer?</h2>
+                    <p class="text-zinc-600 text-sm mb-4">Por favor, confirme sua presença até o dia 30 de Setembro.</p>
+                    <form id="rsvp-form" class="space-y-4">
+                        <input type="email" id="guest-email" placeholder="Digite seu e-mail" class="w-full px-4 py-2 border border-amber-600 rounded-lg focus:ring-amber-500 focus:border-amber-500 bg-zinc-50" required>
+                        <div class="flex justify-center gap-4">
+                             <button type="submit" id="confirm-btn" class="bg-amber-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-amber-700 transition-transform transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-amber-500">
+                                Confirmar Presença
+                            </button>
+                            <button type="button" id="decline-btn" class="bg-zinc-200 text-zinc-700 font-bold py-2 px-6 rounded-lg hover:bg-zinc-300 transition-transform transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-zinc-400">
+                                Não poderei ir
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div id="rsvp-message" class="hidden mt-4">
+                    <p class="text-lg font-medium text-zinc-800"></p>
+                </div>
+            </section>
+        </div>
+        <footer class="bg-zinc-200 p-6 text-center">
+             <button id="calendar-btn" class="bg-transparent border-2 border-amber-600 text-amber-600 font-bold py-2 px-5 rounded-lg hover:bg-amber-600 hover:text-white transition-all w-full md:w-auto mb-4">
+                Adicionar à Agenda
+            </button>
+            <p class="text-zinc-600">Com os mais sinceros cumprimentos,</p>
+            <p class="font-playfair text-2xl text-zinc-800 mt-1">Isa & Luiz</p>
+        </footer>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const rsvpForm = document.getElementById('rsvp-form');
+            const declineBtn = document.getElementById('decline-btn');
+            const rsvpInitialState = document.getElementById('rsvp-initial-state');
+            const rsvpMessageContainer = document.getElementById('rsvp-message');
+            const rsvpMessageText = rsvpMessageContainer.querySelector('p');
+            const guestEmailInput = document.getElementById('guest-email');
+
+            function handleRsvp(isConfirming, email = '') {
+                rsvpInitialState.classList.add('hidden');
+                if (isConfirming) {
+                    rsvpMessageText.innerHTML = `Vossa presença está confirmada com louvor.<br>Enviamos os detalhes para <strong>${email}</strong> e notificamos os anfitriões.`;
+                    rsvpMessageText.classList.add('text-emerald-700');
+                } else {
+                    rsvpMessageText.textContent = 'Lamentamos saber que não poderá comparecer. Agradecemos o retorno!';
+                    rsvpMessageText.classList.add('text-rose-700');
+                }
+                rsvpMessageContainer.classList.remove('hidden');
+            }
+
+            rsvpForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = guestEmailInput.value;
+                if (email) {
+                    handleRsvp(true, email);
+                }
+            });
+            
+            declineBtn.addEventListener('click', () => {
+                handleRsvp(false);
+            });
+            
+            const calendarBtn = document.getElementById('calendar-btn');
+            calendarBtn.addEventListener('click', () => {
+                const event = {
+                    title: "Jantar com Isa & Luiz",
+                    startDate: "20251004T190000Z", // 16:00h no horário de Brasília (UTC-3)
+                    endDate: "20251004T220000Z",   // Duração de 3h, até 19:00h BRT
+                    location: "Rua Turiassu, 1187, ap 31",
+                    description: "Jantar casual para colocar o papo em dia e se divertir! Anfitriões: Isa e Luiz."
+                };
+
+                const icsContent = [
+                    "BEGIN:VCALENDAR",
+                    "VERSION:2.0",
+                    "BEGIN:VEVENT",
+                    `UID:${Date.now()}@jantar-isa-e-luiz.com`,
+                    `DTSTAMP:${new Date().toISOString().replace(/[-:.]/g, "")}Z`,
+                    `DTSTART:${event.startDate}`,
+                    `DTEND:${event.endDate}`,
+                    `SUMMARY:${event.title}`,
+                    `DESCRIPTION:${event.description}`,
+                    `LOCATION:${event.location}`,
+                    "END:VEVENT",
+                    "END:VCALENDAR"
+                ].join('\r\n');
+
+                const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = 'jantar-isa-e-luiz.ics';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            });
+        });
+    </script>
+</body>
+</html>
